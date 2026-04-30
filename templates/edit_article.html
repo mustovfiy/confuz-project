@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load i18n %} {% block content %}
+<div class="container mx-auto mt-10 px-6">
+    <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-bold mb-6 text-slate-800">{% trans "Maqolani tahrirlash" %}</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="flex justify-end space-x-4 mt-6">
+                <a href="/dashboard/" class="px-6 py-3 text-slate-500 hover:text-slate-700 transition font-bold">{% trans "Bekor qilish" %}</a>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold transition shadow">
+                    {% trans "Saqlash va qayta yuborish" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

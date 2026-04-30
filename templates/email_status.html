@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header { background-color: #1e3a8a; padding: 30px; text-align: center; color: #ffffff; }
+        .header h1 { margin: 0; font-size: 24px; color: #ffffff;}
+        .content { padding: 30px; color: #333333; line-height: 1.6; }
+        .status-box { padding: 15px; border-radius: 8px; margin: 20px 0; font-weight: bold; }
+        .approved { background-color: #ecfdf5; border-left: 5px solid #10b981; color: #065f46; }
+        .rejected { background-color: #fef2f2; border-left: 5px solid #ef4444; color: #991b1b; }
+        .revision { background-color: #fdf4ff; border-left: 5px solid #d946ef; color: #86198f; }
+        .footer { background-color: #f8fafc; padding: 20px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
+        .btn { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; margin-top: 15px;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Konferensiya Platformasi</h1>
+        </div>
+        <div class="content">
+            <p>Assalomu alaykum, <strong>{{ article.user.get_full_name }}</strong>!</p>
+            <p>Sizning <em>"{{ article.title }}"</em> nomli maqolangiz holati o'zgardi.</p>
+            
+            {% if article.status == 'approved' %}
+                <div class="status-box approved">🎉 Maqolangiz muvaffaqiyatli TASDIQLANDI!</div>
+                <p>Endi siz shaxsiy kabinetingiz orqali Taklif xati va Sertifikatingizni yuklab olishingiz mumkin.</p>
+            
+            {% elif article.status == 'rejected' %}
+                <div class="status-box rejected">❌ Maqolangiz RAD ETILDI yoki TAHRIRGA QAYTARILDI.</div>
+                {% if article.admin_comment %}
+                    <p><strong>Admin izohi:</strong> {{ article.admin_comment }}</p>
+                {% endif %}
+                <p>Iltimos, xatoliklarni to'g'rilab maqolani qaytadan yuklang.</p>
+            
+            {% elif article.status == 'revision_requested' %}
+                <div class="status-box revision">🛠 Sizning tahrir so'rovingiz adminga yetib bordi.</div>
+                <p>Admin tez orada sizga javob qaytaradi yoki maqolangizni tahrirlashga ruxsat beradi.</p>
+            {% endif %}
+
+            <center>
+                <a href="{{ site_url }}/dashboard/" class="btn">Shaxsiy Kabinetga Kirish</a>
+            </center>
+        </div>
+        <div class="footer">
+            <p><strong>Konferensiya Tashkiliy Qo'mitasi</strong></p>
+            <p>Toshkent sh., | Tel: +998 99 999 46 86 | Telegram: @confuz_platform_bot</p>
+            <p>Ushbu xat avtomatik tarzda yaratildi, unga javob yozmang.</p>
+        </div>
+    </div>
+</body>
+</html>

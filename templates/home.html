@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load i18n %} {% block content %}
+
+<div class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-20 relative overflow-hidden">
+    <div class="container mx-auto px-6 text-center relative z-10">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+            {{ site_settings.hero_title|default:"Xalqaro Ilmiy-Amaliy Konferensiyalar Platformasi" }}
+        </h1>
+        <p class="text-lg md:text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+            {{ site_settings.hero_subtitle|default:"Olimlar, tadqiqotchilar va talabalar uchun o'z ilmiy ishlarini dunyoga yuzaga chiqarish imkoniyati." }}
+        </p>
+        
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="bg-white text-blue-700 font-bold px-8 py-4 rounded-full shadow-lg hover:bg-blue-50 transition">{% trans "Shaxsiy Kabinetga O'tish" %}</a>
+        {% else %}
+            <a href="{% url 'register' %}" class="bg-white text-blue-700 font-bold px-8 py-4 rounded-full shadow-lg hover:bg-blue-50 transition">{% trans "Hozir ro'yxatdan o'ting" %}</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if conferences %}
+<div class="bg-blue-900 text-white py-6 border-b-4 border-blue-500">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-6">
+        <h3 class="text-xl font-bold"><i class="fas fa-bell animate-bounce text-yellow-400 mr-2"></i> {% trans "Eng yaqin anjuman qabuliga qoldi:" %}</h3>
+        
+        <div id="countdown" class="flex gap-4 font-bold text-2xl" data-date="{{ conferences.0.date|date:'Y-m-d H:i:s' }}">
+            <div class="bg-white/20 px-4 py-2 rounded-lg text-center">
+                <span id="days">00</span><p class="text-xs font-normal">{% trans "KUN" %}</p>
+            </div>
+            <div class="bg-white/20 px-4 py-2 rounded-lg text-center">
+                <span id="hours">00</span><p class="text-xs font-normal">{% trans "SOAT" %}</p>
+            </div>
+            <div class="bg-white/20 px-4 py-2 rounded-lg text-center">
+                <span id="minutes">00</span><p class="text-xs font-normal">{% trans "DAQIQA" %}</p>
+            </div>
+            <div class="bg-white/20 px-4 py-2 rounded-lg text-center">
+                <span id="seconds">00</span><p class="text-xs font-normal">{% trans "SONIYA" %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="container mx-auto px-6 py-16">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-slate-800">{% trans "Faol Konferensiyalar" %}</h2>
+        <div class="w-24 h-1 bg-blue-600 mx-auto mt-4 rounded"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for conf in conferences %}
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition">
+            {% if conf.image %}
+                <img src="{{ conf.image.url }}" alt="{{ conf.title }}" class="w-full h-48 object-cover">
+            {% else %}
+                <div class="w-full h-48 bg-slate-200 flex items-center justify-center text-slate-400">
+                    <i class="fas fa-image text-4xl"></i>
+                </div>
+            {% endif %}
+            <div class="p-6">
+                <h3 class="font-bold text-xl text-slate-800 mb-2">{{ conf.title }}</h3>
+                <p class="text-slate-500 text-sm mb-4">
+                    <i class="far fa-calendar-alt"></i> {{ conf.date|date:"d M, Y" }} <br> 
+                    <i class="fas fa-map-marker-alt"></i> {{ conf.location }}
+                </p>
+                <p class="text-slate-600 text-sm line-clamp-3 mb-4">{{ conf.description }}</p>
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}?conf={{ conf.id }}" class="block text-center bg-blue-50 text-blue-600 font-bold py-2 rounded-lg hover:bg-blue-100 transition">{% trans "Maqola yuborish" %}</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="block text-center bg-slate-50 text-slate-600 font-bold py-2 rounded-lg hover:bg-slate-100 transition">{% trans "Tizimga kirish" %}</a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center text-slate-500 py-10">{% trans "Hozircha faol konferensiyalar yo'q." %}</div>
+        {% endfor %}
+    </div>
+</div>
+{% load i18n %} <!-- Tarjima ishlashi uchun eng tepada bo'lishi kerak -->
+
+<!-- STATISTIKA BLOKI -->
+<div class="container my-5 pb-5" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; max-width: 1200px; margin: 0 auto;">
+    <div class="text-center mb-5">
+        <h2 class="font-weight-bold" style="color: #1e293b;">{% trans "ConfUz Raqamlarda" %}</h2>
+        <p class="text-muted" style="font-size: 1.1rem;">{% trans "Platformamiz orqali erishilgan natijalar va ilmiy yutuqlar" %}</p>
+    </div>
+    
+    <!-- justify-content-center: bloklarni o'rtaga markazlashtiradi -->
+    <div class="row justify-content-center text-center">
+        
+        <!-- 1-Statistika: Maqolalar -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+            <div class="card shadow-sm border-0 py-4 h-100" style="border-radius: 16px; border-bottom: 5px solid #2563eb !important; transition: transform 0.3s;">
+                <div class="card-body">
+                    <!-- Agar bazadan article_count kelsa uni, kelmasa 1250 ni ko'rsatadi -->
+                    <h1 class="display-5 font-weight-bold" style="color: #2563eb;">{{ article_count|default:"1250" }}+</h1>
+                    <p class="text-muted mb-0" style="font-weight: 500;">{% trans "Chop etilgan maqolalar" %}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 2-Statistika: Konferensiyalar -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+            <div class="card shadow-sm border-0 py-4 h-100" style="border-radius: 16px; border-bottom: 5px solid #10b981 !important; transition: transform 0.3s;">
+                <div class="card-body">
+                    <h1 class="display-5 font-weight-bold" style="color: #10b981;">{{ conference_count|default:"45" }}+</h1>
+                    <p class="text-muted mb-0" style="font-weight: 500;">{% trans "Xalqaro Konferensiyalar" %}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3-Statistika: Hamkorlar -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+            <div class="card shadow-sm border-0 py-4 h-100" style="border-radius: 16px; border-bottom: 5px solid #f59e0b !important; transition: transform 0.3s;">
+                <div class="card-body">
+                    <h1 class="display-5 font-weight-bold" style="color: #f59e0b;">{{ partner_count|default:"15" }}+</h1>
+                    <p class="text-muted mb-0" style="font-weight: 500;">{% trans "Hamkor OTMlar" %}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 4-Statistika: Olimlar -->
+        <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+            <div class="card shadow-sm border-0 py-4 h-100" style="border-radius: 16px; border-bottom: 5px solid #8b5cf6 !important; transition: transform 0.3s;">
+                <div class="card-body">
+                    <h1 class="display-5 font-weight-bold" style="color: #8b5cf6;">{{ user_count|default:"3400" }}+</h1>
+                    <p class="text-muted mb-0" style="font-weight: 500;">{% trans "Tadqiqotchi va Olimlar" %}</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% if past_conferences %}
+<div class="bg-slate-50 border-t border-slate-200 py-16">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-slate-800">{% trans "Arxiv (Tugagan Anjumanlar)" %}</h2>
+            <div class="w-24 h-1 bg-slate-400 mx-auto mt-4 rounded"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-75">
+            {% for conf in past_conferences %}
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 grayscale hover:grayscale-0 transition duration-300">
+                <h3 class="font-bold text-lg text-slate-800 mb-2"><i class="fas fa-history text-slate-400"></i> {{ conf.title }}</h3>
+                <p class="text-slate-500 text-sm mb-4">{{ conf.date|date:"d M, Y" }}</p>
+                {% if conf.full_book_pdf %}
+                    <a href="{{ conf.full_book_pdf.url }}" download class="block text-center bg-slate-800 text-white font-bold py-2 rounded-lg text-sm hover:bg-slate-700 transition">{% trans "To'plamni yuklash" %}</a>
+                {% else %}
+                    <span class="block text-center bg-slate-100 text-slate-400 font-bold py-2 rounded-lg text-sm">{% trans "To'plam tayyorlanmoqda" %}</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<footer class="bg-slate-900 text-slate-300 py-12 border-t-4 border-indigo-500">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+            <h3 class="text-white text-xl font-bold mb-4">{% trans "Biz haqimizda" %}</h3>
+            <p class="text-sm leading-relaxed">
+                {{ site_settings.about_text|default:"Platformamiz yosh olimlar, professor-o'qituvchilar va mustaqil izlanuvchilarning ilmiy ishlarini qabul qilish va nashr etish uchun yaratilgan." }}
+            </p>
+        </div>
+        
+        <div class="text-center">
+            <h3 class="text-white text-xl font-bold mb-4">{% trans "Aloqa va Bizning Bot" %}</h3>
+            <a href="https://www.google.com/maps/search/?api=1&query={{ site_settings.address|urlencode }}" target="_blank" class="flex items-center justify-center mb-2 text-slate-300 hover:text-white transition">
+                <i class="fas fa-map-marker-alt w-8 text-blue-400"></i> {{ site_settings.address|default:"Toshkent shahri, Islom Karimov koçhasi 55-uy" }}
+            </a>
+            <a href="tel:{{ site_settings.phone|default:'+998999994686'|cut:' ' }}" class="flex items-center justify-center mb-2 text-slate-300 hover:text-white transition">
+                <i class="fas fa-phone-alt w-8 text-blue-400"></i> {{ site_settings.phone|default:"+998 (99) 999-46-86" }}
+            </a>
+            <a href="mailto:{{ site_settings.email|default:'mustovfiy@gmail.com' }}" class="flex items-center justify-center mb-4 text-slate-300 hover:text-white transition">
+                <i class="fas fa-envelope w-8 text-blue-400"></i> {{ site_settings.email|default:"mustovfiy@gmail.com" }}
+            </a>
+    
+            <a href="{{ site_settings.telegram_link|default:'https://t.me/confuz_platform_bot' }}" target="_blank" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold px-6 py-2 rounded-full transition">
+                <i class="fab fa-telegram"></i> {% trans "Telegram Botga ulanish" %}
+            </a>
+        </div>
+        
+        <div class="text-right">
+            <h3 class="text-white text-xl font-bold mb-4">{% trans "Founder" %}</h3>
+            <p class="text-sm font-medium">{% trans "Asoschi va Bosh Dasturchi:" %}</p>
+            <p class="text-lg font-bold text-white mt-1">Fakhriddin Khusanov</p>
+            <p class="text-xs text-slate-500 mt-2">{% trans "© 2026 Barcha huquqlar himoyalangan." %}</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // TAYMER MANTIQI
+    const timerElement = document.getElementById('countdown');
+    if (timerElement) {
+        const targetDate = new Date(timerElement.getAttribute('data-date')).getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            if (distance < 0) {
+                // Xabarni JS ichida tarjima qilinadigan qilib oldik
+                timerElement.innerHTML = "<span class='text-green-400'>{% trans 'QABUL BOSHLANGAN!' %}</span>";
+                return;
+            }
+            
+            document.getElementById('days').innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById('hours').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }, 1000);
+    }
+</script>
+{% endblock %}

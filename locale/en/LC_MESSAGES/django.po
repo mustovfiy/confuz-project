@@ -1,0 +1,1063 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-26 15:48+0500\n"
+"PO-Revision-Date: 2026-04-26 16:00+0500\n"
+"Last-Translator: Fakhriddin\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: conference/admin.py:13
+msgid "Tanlangan maqolalarni Excel (CSV) ga yuklash"
+msgstr "Download selected articles to Excel (CSV)"
+
+#: conference/admin.py:20
+msgid "ID"
+msgstr "ID"
+
+#: conference/admin.py:20 templates/verify.html:14
+msgid "Muallif"
+msgstr "Author"
+
+#: conference/admin.py:20
+msgid "Telefon"
+msgstr "Phone"
+
+#: conference/admin.py:20 conference/models.py:89 conference/models.py:120
+#: templates/verify.html:22
+msgid "Konferensiya"
+msgstr "Conference"
+
+#: conference/admin.py:20 conference/models.py:126
+msgid "Sho'ba"
+msgstr "Section"
+
+#: conference/admin.py:20
+msgid "Mavzu"
+msgstr "Topic"
+
+#: conference/admin.py:20 conference/models.py:145
+msgid "To'lov holati"
+msgstr "Payment Status"
+
+#: conference/admin.py:20
+msgid "Plagiat"
+msgstr "Plagiarism"
+
+#: conference/admin.py:20
+msgid "Status"
+msgstr "Status"
+
+#: conference/admin.py:23
+msgid "Kiritilmagan"
+msgstr "Not specified"
+
+#: conference/admin.py:24 conference/admin.py:150
+#: templates/reviewer_dashboard.html:42
+msgid "Tekshirilmagan"
+msgstr "Not checked"
+
+#: conference/admin.py:41
+msgid "📣 Tanlangan konferensiya e'lonini barchaga yuborish (Telegram)"
+msgstr "📣 Broadcast selected conference announcement to all (Telegram)"
+
+#: conference/admin.py:73 templates/profile.html:21
+msgid "Asosiy ma'lumotlar"
+msgstr "Basic Information"
+
+#: conference/admin.py:76
+msgid "Dizayn va Shablonlar"
+msgstr "Design and Templates"
+
+#: conference/admin.py:83
+msgid "Kitob fayllari"
+msgstr "Book Files"
+
+#: conference/admin.py:86
+msgid "Moliyaviy sozlamalar"
+msgstr "Financial Settings"
+
+#: conference/admin.py:88
+msgid "Agar konferensiya bepul bo'lsa, 'Pullikmi?' belgisini olib tashlang."
+msgstr "If the conference is free, uncheck 'Is Paid?'."
+
+#: conference/admin.py:105
+msgid "Kitobni Boshqarish"
+msgstr "Manage Book"
+
+#: conference/admin.py:107
+msgid "Word To'plam"
+msgstr "Word Proceeding"
+
+#: conference/admin.py:126
+msgid "Tekshirish"
+msgstr "Check"
+
+#: conference/admin.py:128
+msgid "Plagiat Tekshiruvi"
+msgstr "Plagiarism Check"
+
+#: conference/forms.py:15
+msgid "Ushbu elektron pochta tizimda ro'yxatdan o'tmagan!"
+msgstr "This email is not registered in the system!"
+
+#: conference/forms.py:32
+msgid "Yangi parol eski parolingiz bilan bir xil bo'lishi mumkin emas!"
+msgstr "New password cannot be the same as old one!"
+
+#: conference/forms.py:41
+msgid "Ismingiz"
+msgstr "First Name"
+
+#: conference/forms.py:42
+msgid "Familiyangiz"
+msgstr "Last Name"
+
+#: conference/forms.py:43 templates/login.html:9
+msgid "Elektron pochta"
+msgstr "Email Address"
+
+#: conference/forms.py:45 templates/login.html:13
+msgid "Parol"
+msgstr "Password"
+
+#: conference/forms.py:46
+msgid "Parolni tasdiqlang"
+msgstr "Confirm Password"
+
+#: conference/forms.py:48 conference/models.py:233
+msgid "Telefon raqam"
+msgstr "Phone Number"
+
+#: conference/forms.py:49
+msgid "Maqomingiz"
+msgstr "Your Status"
+
+#: conference/forms.py:50 conference/models.py:49
+msgid "Profil rasmi"
+msgstr "Profile Picture"
+
+#: conference/forms.py:59
+msgid "Bu elektron pochta allaqachon band qilingan!"
+msgstr "This email is already taken!"
+
+#: conference/forms.py:64
+#, python-brace-format
+msgid "Email manzil xato kiritildi. Ehtimol '{domen}' emasdir?"
+msgstr "Invalid email. Maybe it's not '{domen}'?"
+
+#: conference/forms.py:74
+msgid "Parollar bir-biriga mos kelmadi!"
+msgstr "Passwords do not match!"
+
+#: conference/forms.py:99
+msgid "Konferensiyani tanlang"
+msgstr "Select Conference"
+
+#: conference/forms.py:107
+msgid "Masalan: Ali (Ustoz)"
+msgstr "Example: Ali (Supervisor)"
+
+#: conference/models.py:20
+msgid "Maksimal fayl hajmi 10 MB bo'lishi kerak!"
+msgstr "Max file size must be 10 MB!"
+
+#: conference/models.py:41
+msgid "Talaba"
+msgstr "Student"
+
+#: conference/models.py:42
+msgid "Ustoz/O'qituvchi"
+msgstr "Teacher/Supervisor"
+
+#: conference/models.py:43
+msgid "Tadqiqotchi"
+msgstr "Researcher"
+
+#: conference/models.py:44
+msgid "Boshqa"
+msgstr "Other"
+
+#: conference/models.py:46 conference/models.py:121
+msgid "Foydalanuvchi"
+msgstr "User"
+
+#: conference/models.py:47
+msgid "Telefon raqami"
+msgstr "Phone Number"
+
+#: conference/models.py:48
+msgid "Maqomi"
+msgstr "Status"
+
+#: conference/models.py:51
+msgid "Telegram Chat ID"
+msgstr "Telegram Chat ID"
+
+#: conference/models.py:52
+msgid "Telegram Token"
+msgstr "Telegram Token"
+
+#: conference/models.py:55
+msgid "Profil"
+msgstr "Profile"
+
+#: conference/models.py:56
+msgid "Profillar"
+msgstr "Profiles"
+
+#: conference/models.py:69
+msgid "Konferensiya nomi"
+msgstr "Conference Name"
+
+#: conference/models.py:70
+msgid "Muqova rasmi"
+msgstr "Cover Image"
+
+#: conference/models.py:71
+msgid "Vaqti"
+msgstr "Date"
+
+#: conference/models.py:72 conference/models.py:232
+msgid "Manzil"
+msgstr "Address"
+
+#: conference/models.py:73
+msgid "Sho'balar"
+msgstr "Sections"
+
+#: conference/models.py:73
+msgid "Vergul bilan ajrating"
+msgstr "Separate with commas"
+
+#: conference/models.py:74
+msgid "Batafsil"
+msgstr "Details"
+
+#: conference/models.py:76
+msgid "So'zboshi (Kirish)"
+msgstr "Preface (Intro)"
+
+#: conference/models.py:77
+msgid "Tayyor kitob (PDF/Word)"
+msgstr "Final Book (PDF/Word)"
+
+#: conference/models.py:78
+msgid "To'liq kitob to'plami (PDF)"
+msgstr "Full Collection (PDF)"
+
+#: conference/models.py:80
+msgid "Sertifikat foni"
+msgstr "Certificate Background"
+
+#: conference/models.py:81
+msgid "Taklif xati foni"
+msgstr "Invitation Background"
+
+#: conference/models.py:83
+msgid "Faolmi?"
+msgstr "Active?"
+
+#: conference/models.py:84
+msgid "Boshqaruvchilar"
+msgstr "Administrators"
+
+#: conference/models.py:85
+msgid "Pullikmi?"
+msgstr "Is Paid?"
+
+#: conference/models.py:86
+msgid "Maqola narxi (so'mda)"
+msgstr "Price (UZS)"
+
+#: conference/models.py:90
+msgid "Konferensiyalar"
+msgstr "Conferences"
+
+#: conference/models.py:109 conference/models.py:205
+msgid "Kutilmoqda"
+msgstr "Pending"
+
+#: conference/models.py:110 templates/verify.html:28
+msgid "Tasdiqlangan"
+msgstr "Approved"
+
+#: conference/models.py:111
+msgid "Rad etilgan"
+msgstr "Rejected"
+
+#: conference/models.py:112 templates/dashboard.html:93
+msgid "Tahrir so'ralmoqda"
+msgstr "Revision Requested"
+
+#: conference/models.py:115
+msgid "To'lanmagan"
+msgstr "Unpaid"
+
+#: conference/models.py:116
+msgid "Tekshirilmoqda"
+msgstr "Reviewing"
+
+#: conference/models.py:117
+msgid "To'langan"
+msgstr "Paid"
+
+#: conference/models.py:122 templates/verify.html:18
+msgid "Maqola mavzusi"
+msgstr "Article Topic"
+
+#: conference/models.py:123
+msgid "Annotatsiya"
+msgstr "Abstract"
+
+#: conference/models.py:124
+msgid "Maqola fayli"
+msgstr "Article File"
+
+#: conference/models.py:125
+msgid "Hammualliflar (Vergul bilan ajrating)"
+msgstr "Co-authors"
+
+#: conference/models.py:127
+msgid "O'zbek tili"
+msgstr "Uzbek"
+
+#: conference/models.py:127
+msgid "Русский язык"
+msgstr "Russian"
+
+#: conference/models.py:127 core/settings.py:104
+msgid "English"
+msgstr "English"
+
+#: conference/models.py:127
+msgid "Tili"
+msgstr "Language"
+
+#: conference/models.py:129 conference/models.py:213
+msgid "Holati"
+msgstr "Status"
+
+#: conference/models.py:130
+msgid "Verifikatsiya kodi"
+msgstr "Verification Code"
+
+#: conference/models.py:131
+msgid "Yuborilgan vaqt"
+msgstr "Submission Time"
+
+#: conference/models.py:133
+msgid "Boshlang'ich sahifa"
+msgstr "Start Page"
+
+#: conference/models.py:134
+msgid "Yakuniy sahifa"
+msgstr "End Page"
+
+#: conference/models.py:136
+msgid "Foydalanuvchi izohi"
+msgstr "User Comment"
+
+#: conference/models.py:137
+msgid "Admin izohi"
+msgstr "Admin Comment"
+
+#: conference/models.py:138
+msgid "Admin biriktirgan fayl"
+msgstr "Admin File"
+
+#: conference/models.py:140
+msgid "Taqrizchi"
+msgstr "Reviewer"
+
+#: conference/models.py:141
+msgid "Taqriz bali"
+msgstr "Review Score"
+
+#: conference/models.py:142
+msgid "Taqrizchi izohi"
+msgstr "Reviewer Comment"
+
+#: conference/models.py:143
+msgid "Plagiat %"
+msgstr "Plagiarism %"
+
+#: conference/models.py:146
+msgid "To'lov kvitansiyasi"
+msgstr "Payment Receipt"
+
+#: conference/models.py:148
+msgid "DOI raqami"
+msgstr "DOI Number"
+
+#: conference/models.py:151 conference/models.py:210
+msgid "Maqola"
+msgstr "Article"
+
+#: conference/models.py:152
+msgid "Maqolalar"
+msgstr "Articles"
+
+#: conference/models.py:180
+msgid "Maqola holati"
+msgstr "Article Status"
+
+#: conference/models.py:206
+msgid "To'landi"
+msgstr "Paid"
+
+#: conference/models.py:207
+msgid "Bekor qilindi"
+msgstr "Cancelled"
+
+#: conference/models.py:211
+msgid "To'lov summasi (so'm)"
+msgstr "Amount (UZS)"
+
+#: conference/models.py:212
+msgid "To'lov tizimi"
+msgstr "Payment System"
+
+#: conference/models.py:214
+msgid "Tizim tranzaksiya ID"
+msgstr "Transaction ID"
+
+#: conference/models.py:216
+msgid "Yaratilgan vaqt"
+msgstr "Creation Date"
+
+#: conference/models.py:217
+msgid "To'langan vaqt"
+msgstr "Payment Date"
+
+#: conference/models.py:220
+msgid "Tranzaksiya"
+msgstr "Transaction"
+
+#: conference/models.py:221
+msgid "Tranzaksiyalar"
+msgstr "Transactions"
+
+#: conference/models.py:228
+msgid "Bosh sarlavha"
+msgstr "Main Title"
+
+#: conference/models.py:229
+msgid "Bosh sahifa matni"
+msgstr "Homepage Text"
+
+#: conference/models.py:230
+msgid "Biz haqimizda matni"
+msgstr "About Us Text"
+
+#: conference/models.py:231
+msgid "Maqola qabul qilishning oxirgi sanasi"
+msgstr "Submission Deadline"
+
+#: conference/models.py:234
+msgid "Email manzil"
+msgstr "Email Address"
+
+#: conference/models.py:235
+msgid "Telegram bot havolasi"
+msgstr "Telegram Bot Link"
+
+#: conference/models.py:243
+msgid "Sayt Sozlamasi"
+msgstr "Site Settings"
+
+#: conference/models.py:244
+msgid "Sayt Sozlamalari"
+msgstr "Site Settings"
+
+#: conference/views.py:167
+msgid "Email yoki parol xato!"
+msgstr "Incorrect email or password!"
+
+#: conference/views.py:199
+msgid "Maqola topshirildi!"
+msgstr "Article submitted!"
+
+#: conference/views.py:230
+msgid "Profilingiz muvaffaqiyatli yangilandi!"
+msgstr "Profile updated successfully!"
+
+#: conference/views.py:253
+msgid "Maqola qayta yuborildi!"
+msgstr "Article resubmitted!"
+
+#: conference/views.py:271
+msgid "Tahrir so'rovingiz adminga yuborildi."
+msgstr "Revision request sent to admin."
+
+#: conference/views.py:283
+msgid ""
+"To'lov kvitansiyasi muvaffaqiyatli yuklandi! Admin tekshiruvidan so'ng "
+"hujjatlar ochiladi."
+msgstr "Receipt uploaded! Documents will open after verification."
+
+#: conference/views.py:293 conference/views.py:319 conference/views.py:342
+msgid "Hujjatlarni yuklab olish uchun to'lov qilinishi kerak."
+msgstr "Payment required to download documents."
+
+#: conference/views.py:345
+msgid "Anjuman to'plami hali e'lon qilinmagan."
+msgstr "Conference proceeding not published yet."
+
+#: conference/views.py:373
+#, python-brace-format
+msgid "PDF ni qirqishda xatolik yuz berdi: {error}"
+msgstr "Error cropping PDF: {error}"
+
+#: conference/views.py:404
+msgid "Sertifikat hali tasdiqlanmagan."
+msgstr "Certificate not approved yet."
+
+#: conference/views.py:426
+msgid "Hujjatni yuklashda xatolik yuz berdi."
+msgstr "Error loading document."
+
+#: conference/views.py:595
+#, python-brace-format
+msgid "Antiplagiat: '{title}' uchun {score}% o'xshashlik aniqlandi."
+msgstr "Antiplagiarism: {score}% similarity for '{title}'."
+
+#: conference/views.py:608
+msgid "Taqrizchilar tizimi xatosi."
+msgstr "Reviewer system error."
+
+#: conference/views.py:632
+#, python-brace-format
+msgid "Maqolaga muvaffaqiyatli DOI raqam olindi: {doi}"
+msgstr "DOI obtained successfully: {doi}"
+
+#: conference/views.py:635
+#, python-brace-format
+msgid "Zenodo DOI olishda xatolik: {error}"
+msgstr "Zenodo DOI error: {error}"
+
+#: conference/views.py:642
+#, python-brace-format
+msgid "'{title}' maqolasi muvaffaqiyatli baholandi!"
+msgstr "'{title}' evaluated successfully!"
+
+#: conference/views.py:645
+#, python-brace-format
+msgid "Dastur xatosi yuz berdi: {error}"
+msgstr "System error: {error}"
+
+#: conference/views.py:766
+msgid "Bu maqola uchun to'lov qilib bo'lmaydi."
+msgstr "Payment unavailable for this article."
+
+#: core/settings.py:102
+msgid "O'zbekcha"
+msgstr "Uzbek"
+
+#: core/settings.py:103
+msgid "Русский"
+msgstr "Russian"
+
+#: templates/admin_book.html:6
+msgid "Kitob to'plami"
+msgstr "Book Proceeding"
+
+#: templates/admin_book.html:34
+msgid "PDF Chop etish"
+msgstr "Print PDF"
+
+#: templates/admin_book.html:35
+msgid "Matnni tahrirlash"
+msgstr "Edit Text"
+
+#: templates/admin_book.html:36
+msgid "Word yuklash"
+msgstr "Download Word"
+
+#: templates/admin_book.html:37
+msgid "Holat: Faqat o'qish uchun"
+msgstr "Status: Read Only"
+
+#: templates/admin_book.html:47
+msgid "ILMIY MAQOLALAR TO'PLAMI"
+msgstr "PROCEEDINGS OF SCIENTIFIC ARTICLES"
+
+#: templates/admin_book.html:52
+msgid "KIRISH SO'ZI"
+msgstr "PREFACE"
+
+#: templates/admin_book.html:60
+msgid "MUNDARIJA"
+msgstr "TABLE OF CONTENTS"
+
+#: templates/admin_book.html:63
+msgid "sho'basi"
+msgstr "section"
+
+#: templates/admin_book.html:73
+msgid "DIQQAT: Matnlar va rasmlar to'liq Word faylida ko'rinadi!"
+msgstr "ATTENTION: Full text and images visible in Word file!"
+
+#: templates/admin_book.html:74
+msgid ""
+"Tepada yashil rangli <b>\"Word yuklash\"</b> tugmasini bossangiz, maqolalar "
+"o'zining original rasmlari va jadvallari bilan tushadi."
+msgstr "Click 'Download Word' to get the full proceeding with images and tables."
+
+#: templates/admin_book.html:86
+msgid "Holat: Tahrirlash yoqildi!"
+msgstr "Status: Editing Enabled!"
+
+#: templates/admin_stats.html:9
+msgid "Platforma Statistikasi"
+msgstr "Platform Statistics"
+
+#: templates/admin_stats.html:10
+msgid "Umumiy holat va konferensiyalar tahlili"
+msgstr "General status and analysis"
+
+#: templates/admin_stats.html:13
+msgid "Excel hisobotni yuklash"
+msgstr "Download Excel Report"
+
+#: templates/admin_stats.html:19
+msgid "Jami Kelib Tushgan Maqolalar"
+msgstr "Total Articles Submitted"
+
+#: templates/admin_stats.html:20 templates/admin_stats.html:25
+#: templates/admin_stats.html:30
+msgid "ta"
+msgstr "qty"
+
+#: templates/admin_stats.html:24
+msgid "Tasdiqlangan Maqolalar"
+msgstr "Approved Articles"
+
+#: templates/admin_stats.html:29
+msgid "To'lovi Qilingan (Tasdiqlangan)"
+msgstr "Paid Articles"
+
+#: templates/admin_stats.html:34
+msgid "Qabul darajasi (Sifat)"
+msgstr "Acceptance Rate"
+
+#: templates/admin_stats.html:43
+msgid "Konferensiyalar bo'yicha maqolalar soni"
+msgstr "Articles per Conference"
+
+#: templates/admin_stats.html:64
+msgid "Kelib tushgan maqolalar soni"
+msgstr "Number of submissions"
+
+#: templates/base.html:37
+msgid "Admin Panel"
+msgstr "Admin Panel"
+
+#: templates/base.html:42
+msgid "Chiqish"
+msgstr "Logout"
+
+#: templates/base.html:45 templates/login.html:20
+msgid "Kirish"
+msgstr "Login"
+
+#: templates/base.html:47 templates/login.html:24 templates/register.html:5
+msgid "Ro'yxatdan o'tish"
+msgstr "Register"
+
+#: templates/dashboard.html:12
+msgid "Konferensiya shartlari"
+msgstr "Conference Terms"
+
+#: templates/dashboard.html:15
+msgid "Maqola chop etish to'lovi:"
+msgstr "Publication fee:"
+
+#: templates/dashboard.html:15 templates/dashboard.html:140
+msgid "so'm"
+msgstr "UZS"
+
+#: templates/dashboard.html:17
+msgid "Ushbu konferensiyada ishtirok etish va maqola chop etish"
+msgstr "Participation and publication in this conference is"
+
+#: templates/dashboard.html:17
+msgid "MUTLAQO BEPUL"
+msgstr "ABSOLUTELY FREE"
+
+#: templates/dashboard.html:30
+msgid "Yangi maqola yuborish"
+msgstr "Submit New Article"
+
+#: templates/dashboard.html:41
+msgid "Maqolani yuklash"
+msgstr "Upload Article"
+
+#: templates/dashboard.html:52
+msgid "Telegram Botni ulang!"
+msgstr "Connect Telegram Bot!"
+
+#: templates/dashboard.html:53
+msgid ""
+"Saytga kirmasdan xabarnomalar va tayyor hujjatlarni to'g'ridan-to'g'ri oling."
+msgstr "Receive notifications and documents directly via Telegram."
+
+#: templates/dashboard.html:56
+msgid "Botga ulanish"
+msgstr "Connect to Bot"
+
+#: templates/dashboard.html:63
+msgid "Tayyor Konferensiya To'plamlari"
+msgstr "Ready Proceedings"
+
+#: templates/dashboard.html:68
+msgid "to'plami"
+msgstr "proceeding"
+
+#: templates/dashboard.html:70
+msgid "Kitobni yuklab olish"
+msgstr "Download Book"
+
+#: templates/dashboard.html:79
+msgid "Sizning maqolalaringiz"
+msgstr "Your Articles"
+
+#: templates/dashboard.html:99 templates/reviewer_dashboard.html:20
+msgid "Sho'ba:"
+msgstr "Section:"
+
+#: templates/dashboard.html:104
+msgid "Xalqaro DOI:"
+msgstr "International DOI:"
+
+#: templates/dashboard.html:110
+msgid "Admin/Ekspert izohi:"
+msgstr "Admin/Expert Comment:"
+
+#: templates/dashboard.html:119
+msgid "Taklif xati"
+msgstr "Invitation Letter"
+
+#: templates/dashboard.html:121
+msgid "Sertifikat (Sizniki)"
+msgstr "Certificate (Yours)"
+
+#: templates/dashboard.html:124
+msgid "Sertifikat"
+msgstr "Certificate"
+
+#: templates/dashboard.html:128
+msgid "Ko'chirma PDF"
+msgstr "Extract PDF"
+
+#: templates/dashboard.html:134
+msgid "To'lov tekshirilmoqda... Admin ruxsatini kuting."
+msgstr "Payment pending... Wait for admin approval."
+
+#: templates/dashboard.html:140
+msgid "To'lov summasi:"
+msgstr "Payment Amount:"
+
+#: templates/dashboard.html:145
+msgid "Click orqali to'lash"
+msgstr "Pay via Click"
+
+#: templates/dashboard.html:149
+msgid "Payme orqali to'lash"
+msgstr "Pay via Payme"
+
+#: templates/dashboard.html:154
+msgid "Boshqa usulda to'ladingizmi? (Skrinshot yuklash)"
+msgstr "Paid manually? (Upload screenshot)"
+
+#: templates/dashboard.html:156
+msgid "Hujjatlarni yuklab olish uchun to'lov kvitansiyasini yuklang:"
+msgstr "Upload receipt to download documents:"
+
+#: templates/dashboard.html:160
+msgid "Tasdiqlashga yuborish"
+msgstr "Send for Confirmation"
+
+#: templates/dashboard.html:169
+msgid "Tahrirlash"
+msgstr "Edit"
+
+#: templates/dashboard.html:171
+msgid "Ilova"
+msgstr "Attachment"
+
+#: templates/dashboard.html:178
+msgid "Tahrirlashni so'rash"
+msgstr "Request Revision"
+
+#: templates/dashboard.html:187
+msgid "Maqolada nimani o'zgartirmoqchisiz?"
+msgstr "What do you want to change?"
+
+#: templates/dashboard.html:188
+msgid "Masalan: Muallif ismida xato ketib qolibdi..."
+msgstr "Example: Typo in author name..."
+
+#: templates/dashboard.html:190
+msgid "So'rovni adminga yuborish"
+msgstr "Send Request to Admin"
+
+#: templates/edit_article.html:5
+msgid "Maqolani tahrirlash"
+msgstr "Edit Article"
+
+#: templates/edit_article.html:10
+msgid "Bekor qilish"
+msgstr "Cancel"
+
+#: templates/edit_article.html:12
+msgid "Saqlash va qayta yuborish"
+msgstr "Save and Resubmit"
+
+#: templates/home.html:14
+msgid "Shaxsiy Kabinetga O'tish"
+msgstr "Go to Dashboard"
+
+#: templates/home.html:16
+msgid "Hozir ro'yxatdan o'ting"
+msgstr "Register Now"
+
+#: templates/home.html:24
+msgid "Eng yaqin anjuman qabuliga qoldi:"
+msgstr "Time left for next conference:"
+
+#: templates/home.html:28
+msgid "KUN"
+msgstr "DAYS"
+
+#: templates/home.html:31
+msgid "SOAT"
+msgstr "HOURS"
+
+#: templates/home.html:34
+msgid "DAQIQA"
+msgstr "MINUTES"
+
+#: templates/home.html:37
+msgid "SONIYA"
+msgstr "SECONDS"
+
+#: templates/home.html:46
+msgid "Faol Konferensiyalar"
+msgstr "Active Conferences"
+
+#: templates/home.html:69
+msgid "Maqola yuborish"
+msgstr "Submit Article"
+
+#: templates/home.html:71 templates/login.html:5
+#: templates/password_reset_complete.html:9
+msgid "Tizimga kirish"
+msgstr "Login"
+
+#: templates/home.html:76
+msgid "Hozircha faol konferensiyalar yo'q."
+msgstr "No active conferences yet."
+
+#: templates/home.html:85
+msgid "Arxiv (Tugagan Anjumanlar)"
+msgstr "Archive (Past Events)"
+
+#: templates/home.html:95
+msgid "To'plamni yuklash"
+msgstr "Download Proceeding"
+
+#: templates/home.html:97
+msgid "To'plam tayyorlanmoqda"
+msgstr "Proceeding is being prepared"
+
+#: templates/home.html:109
+msgid "Biz haqimizda"
+msgstr "About Us"
+
+#: templates/home.html:116
+msgid "Aloqa va Bizning Bot"
+msgstr "Contacts & Our Bot"
+
+#: templates/home.html:128
+msgid "Telegram Botga ulanish"
+msgstr "Connect to Telegram Bot"
+
+#: templates/home.html:133
+msgid "Founder"
+msgstr "Founder"
+
+#: templates/home.html:134
+msgid "Asoschi va Bosh Dasturchi:"
+msgstr "Founder & Lead Developer:"
+
+#: templates/home.html:136
+msgid "© 2026 Barcha huquqlar himoyalangan."
+msgstr "© 2026 All rights reserved."
+
+#: templates/home.html:152
+msgid "QABUL BOSHLANGAN!"
+msgstr "SUBMISSION STARTED!"
+
+#: templates/login.html:17
+msgid "Parolni unutdingizmi?"
+msgstr "Forgot password?"
+
+#: templates/login.html:24
+msgid "Akkauntingiz yo'qmi?"
+msgstr "No account?"
+
+#: templates/password_reset.html:6
+msgid "Parolni tiklash"
+msgstr "Password Reset"
+
+#: templates/password_reset.html:7
+msgid ""
+"Email manzilingizni kiriting. Biz sizga parolni yangilash havolasini "
+"yuboramiz."
+msgstr "Enter your email address to receive reset link."
+
+#: templates/password_reset.html:11
+msgid "Havola yuborish"
+msgstr "Send Link"
+
+#: templates/password_reset_complete.html:7
+msgid "Parol o'zgardi!"
+msgstr "Password Changed!"
+
+#: templates/password_reset_complete.html:8
+msgid ""
+"Parolingiz muvaffaqiyatli yangilandi. Endi tizimga yangi parol bilan "
+"kirishingiz mumkin."
+msgstr "Success! Login with your new password."
+
+#: templates/password_reset_confirm.html:6
+msgid "Yangi parol o'rnatish"
+msgstr "Set New Password"
+
+#: templates/password_reset_confirm.html:8
+msgid ""
+"Yangi parolingizni kiriting. U kamida 8 ta belgidan iborat bo'lishi va harf/"
+"raqam qatnashishi kerak."
+msgstr "Enter new password (min 8 chars, alpha-numeric)."
+
+#: templates/password_reset_confirm.html:29
+msgid "Parolni saqlash"
+msgstr "Save Password"
+
+#: templates/password_reset_confirm.html:32
+msgid ""
+"Parolni tiklash havolasi yaroqsiz yoki eskirgan. Qaytadan so'rov yuboring."
+msgstr "Invalid link. Request again."
+
+#: templates/password_reset_confirm.html:33
+msgid "Qaytadan boshlash"
+msgstr "Start Over"
+
+#: templates/password_reset_done.html:7
+msgid "Xat yuborildi!"
+msgstr "Email Sent!"
+
+#: templates/password_reset_done.html:8
+msgid ""
+"Agar ushbu email bazamizda mavjud bo'lsa, parolni tiklash havolasi "
+"yuborildi. Iltimos, pochtangizni tekshiring."
+msgstr "Check your inbox for password reset instructions."
+
+#: templates/profile.html:33
+msgid "Qo'shimcha ma'lumotlar"
+msgstr "Additional Information"
+
+#: templates/profile.html:46
+msgid "Ma'lumotlarni saqlash"
+msgstr "Save Data"
+
+#: templates/register.html:19
+msgid "Tasdiqlash"
+msgstr "Confirm"
+
+#: templates/reviewer_dashboard.html:7
+msgid "Taqrizchi Paneli"
+msgstr "Reviewer Dashboard"
+
+#: templates/reviewer_dashboard.html:9
+msgid "Sizga ekspertiza uchun biriktirilgan barcha maqolalar ro'yxati."
+msgstr "List of articles assigned to you for review."
+
+#: templates/reviewer_dashboard.html:20
+msgid "Konferensiya:"
+msgstr "Conference:"
+
+#: templates/reviewer_dashboard.html:22
+msgid "Muallif:"
+msgstr "Author:"
+
+#: templates/reviewer_dashboard.html:27
+msgid "Faylni o'qish"
+msgstr "Read File"
+
+#: templates/reviewer_dashboard.html:30
+msgid "Anti-plagiat"
+msgstr "Anti-plagiarism"
+
+#: templates/reviewer_dashboard.html:36
+msgid "O'xshashlik darajasi:"
+msgstr "Similarity level:"
+
+#: templates/reviewer_dashboard.html:47
+msgid "Annotatsiya:"
+msgstr "Abstract:"
+
+#: templates/reviewer_dashboard.html:53
+msgid "Maqolani baholash"
+msgstr "Evaluate Article"
+
+#: templates/reviewer_dashboard.html:57
+msgid "To'plagan ball (0-100)"
+msgstr "Score (0-100)"
+
+#: templates/reviewer_dashboard.html:61
+msgid "Ekspert xulosasi (Kamchiliklar yoki tavsiyalar)"
+msgstr "Expert Conclusion (Feedback)"
+
+#: templates/reviewer_dashboard.html:68
+msgid "Rad etish (Tahrirga qaytarish)"
+msgstr "Reject (Return for Revision)"
+
+#: templates/reviewer_dashboard.html:71
+msgid "Ijobiy! (Tasdiqlash va DOI olish)"
+msgstr "Approve! (Confirm & Get DOI)"
+
+#: templates/reviewer_dashboard.html:80
+msgid "Sizga biriktirilgan maqolalar yo'q"
+msgstr "No articles assigned to you."
+
+#: templates/verify.html:3
+msgid "Hujjatni tasdiqlash | ConfUz"
+msgstr "Document Verification | ConfUz"
+
+#: templates/verify.html:9
+msgid "Hujjat Tasdiqlandi!"
+msgstr "Document Verified!"
+
+#: templates/verify.html:10
+msgid ""
+"Ushbu hujjat haqiqiy bo'lib, ConfUz portali bazasidan muvaffaqiyatli o'tdi."
+msgstr "This document is valid and verified in the ConfUz database."
+
+#: templates/verify.html:27
+msgid "Hujjat holati"
+msgstr "Document Status"
+
+#: templates/verify.html:31
+msgid "ID Raqami"
+msgstr "Verification ID"
+
+#: templates/verify.html:38
+msgid "Bosh sahifaga qaytish"
+msgstr "Back to Home"

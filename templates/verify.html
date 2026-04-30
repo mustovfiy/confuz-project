@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Hujjatni tasdiqlash | ConfUz" %}{% endblock %}
+
+{% block content %}
+<div class="container mx-auto mt-20 px-6 mb-20 max-w-2xl text-center">
+    <div class="bg-white p-10 rounded-3xl shadow-2xl border-t-8 border-green-500">
+        <i class="fas fa-check-circle text-7xl text-green-500 mb-6 drop-shadow-md"></i>
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">{% trans "Hujjat Tasdiqlandi!" %}</h2>
+        <p class="text-slate-500 mb-8 font-medium">{% trans "Ushbu hujjat haqiqiy bo'lib, ConfUz portali bazasidan muvaffaqiyatli o'tdi." %}</p>
+        
+        <div class="bg-slate-50 rounded-2xl p-8 text-left space-y-5 border border-slate-200">
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{% trans "Muallif" %}</p>
+                <p class="text-lg font-bold text-slate-800">{{ article.user.get_full_name }}</p>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{% trans "Maqola mavzusi" %}</p>
+                <p class="font-semibold text-slate-700">{{ article.title }}</p>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{% trans "Konferensiya" %}</p>
+                <p class="font-semibold text-blue-600">{{ article.conference.title }}</p>
+            </div>
+            <div class="flex items-center gap-4 border-t pt-5">
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{% trans "Hujjat holati" %}</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">{% trans "Tasdiqlangan" %}</span>
+                </div>
+                <div class="ml-auto text-right">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{% trans "ID Raqami" %}</p>
+                    <span class="text-xs font-mono text-slate-500">{{ article.verification_code|truncatechars:15 }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <a href="/" class="mt-8 inline-block w-full bg-slate-800 text-white font-bold py-4 px-8 rounded-xl hover:bg-slate-900 transition shadow-lg">
+            {% trans "Bosh sahifaga qaytish" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

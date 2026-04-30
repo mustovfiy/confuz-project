@@ -1,0 +1,19 @@
+cd ~/konfrensiya_sayti
+source venv/bin/activate
+python manage.py runserver 8080
+
+
+
+http://127.0.0.1:8080
+
+hhh_-----
+-
+yz
+
+
+cd ~/konfrensiya_sayti
+source venv/bin/activate
+celery -A core worker -l info
+
+
+

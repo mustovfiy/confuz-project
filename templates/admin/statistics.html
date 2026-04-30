@@ -1,0 +1,68 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div style="padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <h1 style="margin-bottom: 30px; color: #1e293b;">📈 Platforma Umumiy Statistikasi</h1>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px;">
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border-top: 5px solid #3b82f6;">
+            <p style="color: #64748b; font-size: 14px; font-weight: bold; margin: 0;">JAMI MAQOLALAR</p>
+            <h2 style="font-size: 32px; margin: 10px 0; color: #1e293b;">{{ total_articles }}</h2>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border-top: 5px solid #10b981;">
+            <p style="color: #64748b; font-size: 14px; font-weight: bold; margin: 0;">TASDIQLANGANLAR</p>
+            <h2 style="font-size: 32px; margin: 10px 0; color: #1e293b;">{{ approved_articles }}</h2>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border-top: 5px solid #f59e0b;">
+            <p style="color: #64748b; font-size: 14px; font-weight: bold; margin: 0;">KUTILAYOTGANLAR</p>
+            <h2 style="font-size: 32px; margin: 10px 0; color: #1e293b;">{{ pending_articles }}</h2>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border-top: 5px solid #ef4444;">
+            <p style="color: #64748b; font-size: 14px; font-weight: bold; margin: 0;">JAMI TUSHUM</p>
+            <h2 style="font-size: 28px; margin: 10px 0; color: #1e293b;">{{ total_revenue }} so'm</h2>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+            <h3 style="margin-top: 0;">Konferensiyalar kesimida</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid #f1f5f9;">
+                        <th style="padding: 10px;">Nomi</th>
+                        <th style="padding: 10px;">Maqolalar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for conf in conf_stats %}
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px;">{{ conf.title }}</td>
+                        <td style="padding: 10px; font-weight: bold;">{{ conf.art_count }} ta</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+            <h3 style="margin-top: 0;">Sho'balar (Section) kesimida</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid #f1f5f9;">
+                        <th style="padding: 10px;">Sho'ba nomi</th>
+                        <th style="padding: 10px;">Soni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for section in section_stats %}
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px;">{{ section.section }}</td>
+                        <td style="padding: 10px; font-weight: bold; color: #3b82f6;">{{ section.count }} ta</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

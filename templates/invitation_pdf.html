@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 2.5cm; /* Orqa fon ramkasidan xavfsiz o'tish uchun standart joy */
+            {% if bg_path %}
+            background-image: url('{{ bg_path }}');
+            {% endif %}
+        }
+        body {
+            font-family: "Georgia", "Times New Roman", serif;
+            color: #0f172a;
+        }
+        .header-table {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .main-title {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e3a8a;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+        .text-body {
+            font-size: 18px; 
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .signature-box {
+            margin-top: 60px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="header-table">
+        <tr>
+            <td style="width: 50%; vertical-align: middle; font-size: 16px; color: #475569;">
+                <b>Sana:</b> {% now "d.m.Y" %}
+            </td>
+            <td style="width: 50%; text-align: right; vertical-align: middle;">
+                <img src="data:image/png;base64,{{ qr_code }}" width="120" height="120">
+            </td>
+        </tr>
+    </table>
+
+    <div class="main-title">TAKLIFNOMA</div>
+
+    <div class="text-body">
+        <b>Muhtaram <span style="color: #b45309;">{{ ism }}</span>!</b><br><br>
+
+        Tashkiliy qo'mita hamda Tahririyat hay'ati nomidan Sizni <b>"{{ konferensiya }}"</b> mavzusida o'tkazilayotgan xalqaro ilmiy-amaliy anjumanda ishtirok etish uchun chuqur ehtirom bilan taklif etamiz.<br><br>
+
+        Siz tomondan taqdim etilgan <b>«{{ mavzu }}»</b> nomli ilmiy tadqiqot ishi taqrizchilar tomonidan yuqori baholandi va anjumanning rasmiy ilmiy materiallari to'plamiga kiritish uchun qabul qilindi.<br><br>
+
+        Sizning ilmiy izlanishlaringiz soha rivojiga ulkan hissa qo'shishiga ishonch bildiramiz. Anjumanda ko'rishguncha!
+    </div>
+
+    <div class="signature-box">
+        <span style="font-weight: bold; font-size: 18px; color: #1e3a8a;">Chuqur hurmat va ehtirom bilan,</span><br><br>
+        <span style="font-size: 16px; color: #475569;">Tashkiliy qo'mita raisi</span>
+        <span style="font-size: 16px; color: #475569;">Mirzayev D.A.</span>
+    </div>
+
+</body>
+</html>

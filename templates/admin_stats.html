@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<main class="container mx-auto px-6 py-10">
+    <div class="mb-8 flex justify-between items-end border-b pb-4">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800"><i class="fas fa-chart-pie text-blue-600"></i> {% trans "Platforma Statistikasi" %}</h1>
+            <p class="text-slate-500 mt-2">{% trans "Umumiy holat va konferensiyalar tahlili" %}</p>
+        </div>
+        <a href="/admin/conference/article/" class="bg-slate-800 text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-slate-700 transition">
+            <i class="fas fa-table"></i> {% trans "Excel hisobotni yuklash" %}
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
+            <p class="text-slate-500 text-sm font-bold mb-1">{% trans "Jami Kelib Tushgan Maqolalar" %}</p>
+            <h3 class="text-3xl font-extrabold text-slate-800">{{ total_articles }} <span class="text-sm font-normal text-slate-400">{% trans "ta" %}</span></h3>
+        </div>
+        
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-green-500">
+            <p class="text-slate-500 text-sm font-bold mb-1">{% trans "Tasdiqlangan Maqolalar" %}</p>
+            <h3 class="text-3xl font-extrabold text-slate-800">{{ approved_articles }} <span class="text-sm font-normal text-slate-400">{% trans "ta" %}</span></h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-indigo-500">
+            <p class="text-slate-500 text-sm font-bold mb-1">{% trans "To'lovi Qilingan (Tasdiqlangan)" %}</p>
+            <h3 class="text-3xl font-extrabold text-slate-800">{{ paid_articles }} <span class="text-sm font-normal text-slate-400">{% trans "ta" %}</span></h3>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 p-6 rounded-2xl shadow-md text-white">
+            <p class="text-blue-100 text-sm font-bold mb-1">{% trans "Qabul darajasi (Sifat)" %}</p>
+            <h3 class="text-3xl font-extrabold">{{ approve_percent }}%</h3>
+            <div class="w-full bg-white/20 rounded-full h-2 mt-3">
+                <div class="bg-white h-2 rounded-full" style="width: {{ approve_percent }}%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-800 mb-6">{% trans "Konferensiyalar bo'yicha maqolalar soni" %}</h2>
+        <div class="relative h-96 w-full">
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
+</main>
+
+{{ conf_names|json_script:"confNames" }}
+{{ conf_counts|json_script:"confCounts" }}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const labels = JSON.parse(document.getElementById('confNames').textContent);
+        const data = JSON.parse(document.getElementById('confCounts').textContent);
+
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: '{% trans "Kelib tushgan maqolalar soni" %}',
+                    data: data,
+                    backgroundColor: 'rgba(59, 130, 246, 0.7)', 
+                    borderColor: 'rgba(37, 99, 235, 1)',     
+                    borderWidth: 2,
+                    borderRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

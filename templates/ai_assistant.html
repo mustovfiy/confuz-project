@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .ai-container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .ai-header {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        padding: 30px 20px;
+        text-align: center;
+        color: white !important;
+    }
+    .ai-header h3 { margin: 0; font-size: 24px; font-weight: 700; color: white !important; }
+    .ai-header p { margin-top: 10px; font-size: 15px; opacity: 0.9; color: white !important; }
+    
+    .ai-body { padding: 30px; color: #333 !important; }
+    
+    .ai-input-group label { font-weight: 600; color: #1e293b; margin-bottom: 8px; display: block; }
+    
+    .ai-input {
+        width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 10px;
+        font-size: 16px; transition: all 0.3s; color: #000; background: #f8fafc;
+    }
+    .ai-input:focus { border-color: #2563eb; outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+    
+    .ai-btn {
+        background: linear-gradient(135deg, #10b981, #059669); color: white; border: none;
+        padding: 15px 20px; width: 100%; font-size: 16px; font-weight: 600;
+        border-radius: 10px; cursor: pointer; margin-top: 20px; transition: all 0.2s;
+    }
+    .ai-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); }
+    
+    .ai-warning { font-size: 13px; color: #ef4444; text-align: center; margin-top: 15px; font-weight: 500;}
+    
+    .ai-result-box {
+        margin-top: 30px; padding: 25px; background: #f8fafc; border: 1px solid #e2e8f0;
+        border-radius: 10px; border-left: 5px solid #2563eb; display: none; color: #1e293b; line-height: 1.6;
+    }
+    
+    .loader {
+        border: 4px solid #f3f3f3; border-top: 4px solid #2563eb; border-radius: 50%;
+        width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+
+<div class="ai-container">
+    <div class="ai-header">
+        <h3>ConfUz Ilmiy Yordamchisi</h3>
+        <p>Tadqiqot mavzusingizni kiriting, sun'iy intellekt sizga maqola strukturasi va annotatsiyasini shakllantirishda yordam beradi.</p>
+    </div>
+    <div class="ai-body">
+        <div class="ai-input-group">
+            <label for="topic">Tadqiqot yoki maqola mavzusi:</label>
+            <input type="text" id="topic" class="ai-input" placeholder="Masalan: Raqamli iqtisodiyot sharoitida sun'iy intellektning o'rni...">
+        </div>
+        
+        <button id="askAiBtn" class="ai-btn" onclick="generateAI()">
+            ✨ Strukturani generatsiya qilish
+        </button>
+        
+        <p class="ai-warning">⚠️ Ogohlantirish: Sun'iy intellekt xato qilishi mumkin. Natijalarni ilmiy rahbaringiz bilan maslahatlashgan holda tekshirib oling.</p>
+
+        <div id="aiResult" class="ai-result-box">
+            <div id="loading" style="display: none; text-align: center;">
+                <div class="loader"></div>
+                <p style="margin-top: 10px; color: #64748b;">Sun'iy intellekt ma'lumotlarni tahlil qilmoqda... Kuting.</p>
+            </div>
+            <div id="resultContent"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function generateAI() {
+    const topic = document.getElementById('topic').value;
+    const resultDiv = document.getElementById('aiResult');
+    const loadingDiv = document.getElementById('loading');
+    const contentDiv = document.getElementById('resultContent');
+    const btn = document.getElementById('askAiBtn');
+
+    if(!topic) { alert("Iltimos, mavzuni kiriting!"); return; }
+
+    resultDiv.style.display = 'block';
+    loadingDiv.style.display = 'block';
+    contentDiv.innerHTML = '';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    fetch("{% url 'ai_assistant' %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: "topic=" + encodeURIComponent(topic)
+    })
+    .then(response => response.json())
+    .then(data => {
+        loadingDiv.style.display = 'none';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        
+        if(data.success) {
+            // AI javobidagi yulduzchalarni qalin yozuvga (bold) o'tkazish
+            let formattedText = data.result.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+            formattedText = formattedText.replace(/\*(.*?)\*/g, '<i>$1</i>');
+            formattedText = formattedText.replace(/\n/g, '<br>');
+            contentDiv.innerHTML = formattedText;
+        } else {
+            contentDiv.innerHTML = "<span style='color: red;'>Xatolik: " + data.error + "</span>";
+        }
+    })
+    .catch(error => {
+        loadingDiv.style.display = 'none';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        contentDiv.innerHTML = "<span style='color: red;'>Tarmoq xatosi yuz berdi!</span>";
+    });
+}
+</script>
+{% endblock %}

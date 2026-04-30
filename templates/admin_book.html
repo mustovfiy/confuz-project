@@ -1,0 +1,95 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ conf.title }} - {% trans "Kitob to'plami" %}</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; background: #f0f0f0; padding: 20px; }
+        .controls { text-align: center; margin-bottom: 20px; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { padding: 10px 20px; color: white; background: #2563eb; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; font-weight: bold; margin: 0 5px; font-size: 16px;}
+        .btn-green { background: #16a34a; }
+        .btn-yellow { background: #d97706; }
+        
+        #book-paper { background: white; max-width: 900px; margin: 0 auto; padding: 80px; box-shadow: 0 0 10px rgba(0,0,0,0.2); min-height: 1122px; line-height: 1.6; color: black; outline: none;}
+        #book-paper:focus { box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.4); }
+        
+        .page-break { margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 40px;}
+        h1, h2, h3 { text-align: center; }
+        .toc-list { list-style-type: none; padding: 0; }
+        .toc-list li { margin-bottom: 10px; border-bottom: 1px dotted #ccc;}
+        .cover-img { max-width: 100%; height: auto; display: block; margin: 0 auto 20px auto; }
+        
+        @media print {
+            .controls { display: none; }
+            body { background: white; padding: 0; }
+            #book-paper { box-shadow: none; padding: 0; }
+            .page-break { page-break-before: always; border: none; padding-top: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button class="btn" onclick="window.print()">🖨 {% trans "PDF Chop etish" %}</button>
+        <button class="btn btn-yellow" onclick="enableEditing()">✏️ {% trans "Matnni tahrirlash" %}</button>
+        <a href="/book/{{ conf.id }}/" class="btn btn-green">📄 {% trans "Word yuklash" %}</a>
+        <p style="margin-top: 10px; font-size: 14px; color: #666;" id="edit-status">{% trans "Holat: Faqat o'qish uchun" %}</p>
+    </div>
+
+    <div id="book-paper" contenteditable="false">
+        
+        <div style="text-align: center; margin-bottom: 50px;">
+            {% if conf.image %}
+                <img src="{{ conf.image.url }}" class="cover-img">
+            {% endif %}
+            <h1>{{ conf.title }}</h1>
+            <h2 style="color: #475569;">{% trans "ILMIY MAQOLALAR TO'PLAMI" %}</h2>
+        </div>
+
+        {% if conf.preface %}
+        <div class="page-break">
+            <h2>{% trans "KIRISH SO'ZI" %}</h2>
+            <div style="text-align: justify; font-size: 18px;">
+                {{ conf.preface|linebreaks }}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="page-break">
+            <h2>{% trans "MUNDARIJA" %}</h2>
+            {% regroup articles by section as section_list %}
+            {% for sec in section_list %}
+                <h3>{{ sec.grouper }} {% trans "sho'basi" %}</h3>
+                <ul class="toc-list">
+                {% for art in sec.list %}
+                    <li><strong>{{ art.user.get_full_name }}</strong> - {{ art.title }}</li>
+                {% endfor %}
+                </ul>
+            {% endfor %}
+        </div>
+
+        <div class="page-break">
+            <h2 style="color: red;">{% trans "DIQQAT: Matnlar va rasmlar to'liq Word faylida ko'rinadi!" %}</h2>
+            <p style="text-align: center;">{% blocktrans %}Tepada yashil rangli <b>"Word yuklash"</b> tugmasini bossangiz, maqolalar o'zining original rasmlari va jadvallari bilan tushadi.{% endblocktrans %}</p>
+        </div>
+    </div>
+
+    <script>
+        function enableEditing() {
+            var paper = document.getElementById('book-paper');
+            var status = document.getElementById('edit-status');
+            if (paper.getAttribute('contenteditable') === 'false') {
+                paper.setAttribute('contenteditable', 'true');
+                paper.focus();
+                // JS ichidagi xabarlarni ham tarjimaga moslashtirdik
+                status.innerHTML = "<span style='color: #d97706; font-weight: bold;'>{% trans 'Holat: Tahrirlash yoqildi!' %}</span>";
+            } else {
+                paper.setAttribute('contenteditable', 'false');
+
+                status.innerHTML = "{% trans "Holat: Faqat o'qish uchun" %}";
+            }
+        }
+    </script>
+</body>
+</html>

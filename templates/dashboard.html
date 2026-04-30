@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+
+<div class="container mx-auto px-6 mt-8">
+    <div class="bg-blue-50/50 backdrop-blur border border-blue-200 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-center gap-4">
+            <div class="bg-blue-100 p-3 rounded-full text-blue-600 text-xl">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-800 text-lg">{% trans "Konferensiya shartlari" %}</h4>
+                <p class="text-slate-600 text-sm mt-1">
+                    {% trans "To'lov tizimi siz tanlagan konferensiyaga qarab o'zgarishi mumkin." %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="container mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-10">
+    
+    <div class="lg:col-span-1">
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 sticky top-6">
+            <h2 class="text-xl font-bold text-slate-800 mb-6 border-b pb-4">
+                 {% trans "Yangi maqola yuborish" %}
+            </h2>
+            <form method="POST" enctype="multipart/form-data" class="space-y-4">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1 ml-1">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl mt-6 hover:bg-blue-700 transition shadow-lg shadow-blue-200">
+                    {% trans "Maqolani yuklash" %}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="lg:col-span-2">
+        
+        {% if not user.profile.telegram_chat_id %}
+        <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6 rounded-2xl shadow-md mb-8 text-white flex flex-col md:flex-row items-center justify-between">
+            <div>
+                <h3 class="text-xl font-bold mb-2"><i class="fab fa-telegram plane"></i> {% trans "Telegram Botni ulang!" %}</h3>
+                <p class="text-blue-50 text-sm">{% trans "Saytga kirmasdan xabarnomalar va tayyor hujjatlarni to'g'ridan-to'g'ri oling." %}</p>
+            </div>
+            <a href="https://t.me/confuz_platform_bot?start={{ user.profile.telegram_token }}" target="_blank" class="mt-4 md:mt-0 bg-white text-blue-600 font-bold px-6 py-3 rounded-xl shadow hover:bg-blue-50 transition whitespace-nowrap">
+                {% trans "Botga ulanish" %} <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        {% endif %}
+
+        {% if ready_books %}
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-2xl shadow-lg mb-8 text-white">
+            <h2 class="text-2xl font-bold mb-4"><i class="fas fa-book-open"></i> {% trans "Tayyor Konferensiya To'plamlari" %}</h2>
+            <div class="space-y-3">
+                {% for b in ready_books %}
+                    {% if b.full_book_pdf or b.final_book %}
+                    <div class="flex justify-between items-center bg-white/20 p-4 rounded-xl backdrop-blur-sm">
+                        <span class="font-bold">{{ b.title }} {% trans "to'plami" %}</span>
+                        <a href="{% if b.full_book_pdf %}{{ b.full_book_pdf.url }}{% else %}{{ b.final_book.url }}{% endif %}" download class="bg-white text-blue-700 px-5 py-2 rounded-lg font-bold hover:bg-blue-50 transition shadow-sm">
+                            {% trans "Kitobni yuklab olish" %}
+                        </a>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        <a href="{% url 'ai_assistant' %}" class="btn text-white mt-3 mb-3" style="background: linear-gradient(135deg, #8b5cf6, #6366f1); border: none; padding: 12px 25px; font-weight: bold; font-size: 16px; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); border-radius: 10px; display: inline-block;">
+           ✨ Sun'iy Intellekt Yordamchisi
+        </a>
+        <h2 class="text-xl font-bold text-slate-800 mb-6">{% trans "Sizning maqolalaringiz" %}</h2>
+        <div class="space-y-5">
+            {% for article in my_articles %}
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-[6px] 
+                {% if article.status == 'approved' %} border-green-500 
+                {% elif article.status == 'rejected' %} border-red-500 
+                {% elif article.status == 'revision_requested' %} border-purple-500 
+                {% else %} border-yellow-500 {% endif %}">
+                
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-lg font-bold text-slate-900">{{ article.title }}</h3>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold 
+                        {% if article.status == 'revision_requested' %} bg-purple-100 text-purple-700 
+                        {% else %} bg-slate-100 text-slate-700 {% endif %}">
+                        {% if article.status == 'revision_requested' %} {% trans "Tahrir so'ralmoqda" %} 
+                        {% else %} {{ article.get_status_display }} {% endif %}
+                    </span>
+                </div>
+
+                <div class="mt-4 mb-5 border-b pb-5">
+                    <div class="flex justify-between text-xs font-bold text-slate-400 mb-2 px-1">
+                        <span class="{% if article.status != 'rejected' %}text-blue-600{% endif %}">1. Yuborildi</span>
+                        <span class="{% if article.status == 'approved' or article.payment_status == 'paid' %}text-blue-600{% endif %}">2. Tasdiqlandi</span>
+                        <span class="{% if article.payment_status == 'paid' %}text-blue-600{% endif %}">3. To'lov</span>
+                        <span class="{% if article.payment_status == 'paid' and article.doi_number %}text-green-600{% endif %}">4. Nashr</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 flex overflow-hidden border border-slate-200 shadow-inner">
+                        <div class="h-2.5 transition-all duration-500 
+                            {% if article.status == 'rejected' %} bg-red-500 w-[25%] 
+                            {% elif article.payment_status == 'paid' and article.doi_number %} bg-green-500 w-[100%]
+                            {% elif article.payment_status == 'paid' %} bg-blue-500 w-[80%]
+                            {% elif article.status == 'approved' %} bg-blue-500 w-[50%]
+                            {% else %} bg-blue-400 w-[25%] {% endif %}">
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-sm text-slate-500 font-medium mb-3">
+                    📍 {{ article.conference.title }} | {% trans "Sho'ba:" %} <span class="text-blue-600">{{ article.section }}</span>
+                </p>
+                
+                {% if article.doi_number %}
+                    <p class="text-sm font-bold text-indigo-600 mb-3 border-l-4 border-indigo-500 pl-3">
+                        <i class="fas fa-globe"></i> {% trans "Xalqaro DOI:" %} {{ article.doi_number }}
+                    </p>
+                {% endif %}
+                
+                {% if article.admin_comment %}
+                    <div class="bg-slate-50 p-3 rounded-lg border text-sm text-slate-700 mb-3 text-red-600">
+                        <strong>{% trans "Admin/Ekspert izohi:" %}</strong> {{ article.admin_comment }}
+                    </div>
+                {% endif %}
+                
+                <div class="mt-4 border-t pt-4">
+                    {% if article.status == 'approved' %}
+                        
+                        {% if article.payment_status == 'paid' %}
+                            <div class="flex flex-wrap gap-3">
+                                <a href="{% url 'download_invitation' article.id %}" class="inline-block bg-blue-50 text-blue-600 px-4 py-2 rounded-lg text-sm font-bold shadow-sm"><i class="fas fa-envelope-open-text"></i> {% trans "Taklif xati" %}</a>
+                                
+                                <a href="{% url 'download_certificate' article.id %}" class="inline-block bg-green-50 text-green-600 px-4 py-2 rounded-lg text-sm font-bold shadow-sm"><i class="fas fa-award"></i> {% trans "Sertifikat (Sizniki)" %}</a>
+                                
+                                {% for co_author in article.co_author_list %}
+                                    <a href="{% url 'download_certificate' article.id %}?name={{ co_author }}" class="inline-block bg-teal-50 text-teal-600 px-4 py-2 rounded-lg text-sm font-bold border border-teal-100"><i class="fas fa-award"></i> {% trans "Sertifikat" %} ({{ co_author }})</a>
+                                {% endfor %}
+
+                                {% if article.conference.full_book_pdf %}
+                                <a href="{% url 'download_extract' article.id %}" class="inline-block bg-orange-50 text-orange-600 px-4 py-2 rounded-lg text-sm font-bold shadow-sm">📄 {% trans "Super Ko'chirma (PDF)" %}</a>
+                                {% endif %}
+                            </div>
+                        
+                        {% elif article.payment_status == 'pending' %}
+                            <div class="bg-blue-50 text-blue-700 p-4 rounded-xl font-bold flex items-center gap-3 border border-blue-100">
+                                <i class="fas fa-spinner fa-spin text-xl"></i> {% trans "To'lov tekshirilmoqda... Admin ruxsatini kuting." %}
+                            </div>
+                        
+                        {% else %}
+                            <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl">
+                                {% if not article.conference.is_paid %}
+                                    <p class="text-green-600 font-bold mb-3 text-lg">
+                                        🎁 {% trans "Bu konferensiya bepul!" %}
+                                    </p>
+                                    <a href="{% url 'make_payment' article.id 'click' %}" class="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition shadow-sm">
+                                        {% trans "Hujjatlarni ochish" %}
+                                    </a>
+                                {% else %}
+                                    <p class="text-slate-800 font-bold mb-3">
+                                        💳 {% trans "To'lov summasi:" %} <span class="text-blue-600 text-lg">{{ article.conference.price }} {% trans "so'm" %}</span>
+                                    </p>
+                                    
+                                    <div class="mb-4 bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row gap-2">
+                                        <input type="text" id="promo_{{ article.id }}" placeholder="{% trans 'Promokodingiz bormi?' %}" class="w-full text-sm p-2 border-none bg-slate-50 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 uppercase">
+                                        
+                                        <button onclick="applyPromo('{{ article.id }}', 'click')" class="bg-[#00a1ff] hover:bg-[#0088cc] text-white px-4 py-2 rounded-lg text-sm font-bold transition whitespace-nowrap">
+                                            {% trans "Click" %}
+                                        </button>
+                                        <button onclick="applyPromo('{{ article.id }}', 'payme')" class="bg-[#33cccc] hover:bg-[#2bb8b8] text-white px-4 py-2 rounded-lg text-sm font-bold transition whitespace-nowrap">
+                                            {% trans "Payme" %}
+                                        </button>
+                                    </div>
+
+                                    <details class="text-sm mt-2">
+                                        <summary class="text-slate-500 cursor-pointer hover:text-slate-700 font-medium outline-none">{% trans "Boshqa usulda to'ladingizmi? (Skrinshot yuklash)" %}</summary>
+                                        <div class="mt-3 pt-3 border-t border-slate-200">
+                                            <p class="text-xs text-yellow-700 font-bold mb-2">{% trans "Hujjatlarni yuklab olish uchun to'lov kvitansiyasini yuklang:" %}</p>
+                                            <form action="{% url 'upload_receipt' article.id %}" method="POST" enctype="multipart/form-data" class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                                {% csrf_token %}
+                                                <input type="file" name="receipt" accept="image/*" required class="text-sm w-full sm:w-auto file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-white file:text-blue-700 hover:file:bg-blue-50 border border-slate-200 rounded-full">
+                                                <button type="submit" class="bg-slate-600 hover:bg-slate-700 text-white px-6 py-2 rounded-full text-sm font-bold transition whitespace-nowrap w-full sm:w-auto shadow">{% trans "Tasdiqlashga yuborish" %}</button>
+                                            </form>
+                                        </div>
+                                    </details>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                    {% elif article.status == 'rejected' %}
+                        <div class="flex gap-3">
+                            <a href="{% url 'edit_article' article.id %}" class="inline-block bg-yellow-50 text-yellow-600 px-4 py-2 rounded-lg text-sm font-bold border border-yellow-200 hover:bg-yellow-100 transition">✏️ {% trans "Tahrirlash" %}</a>
+                            {% if article.admin_attachment %}
+                                <a href="{{ article.admin_attachment.url }}" download class="inline-block bg-slate-100 text-slate-600 px-4 py-2 rounded-lg text-sm font-bold border border-slate-200 hover:bg-slate-200 transition">📎 {% trans "Ilova" %}</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    {% if article.status == 'pending' or article.status == 'approved' %}
+                        <button onclick="document.getElementById('revision-box-{{ article.id }}').classList.toggle('hidden')" class="mt-3 inline-block bg-purple-50 text-purple-600 px-4 py-2 rounded-lg text-sm font-bold hover:bg-purple-100 transition">
+                            🛠 {% trans "Tahrirlashni so'rash" %}
+                        </button>
+                    {% endif %}
+                </div>
+
+                {% if article.status == 'pending' or article.status == 'approved' %}
+                <div id="revision-box-{{ article.id }}" class="hidden mt-4 bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-inner">
+                    <form action="{% url 'request_revision' article.id %}" method="POST">
+                        {% csrf_token %}
+                        <label class="block text-sm font-bold text-slate-700 mb-2">{% trans "Maqolada nimani o'zgartirmoqchisiz?" %}</label>
+                        <textarea name="message" rows="2" class="w-full border-slate-300 rounded-lg p-3 text-sm focus:ring-purple-500 focus:border-purple-500" placeholder="{% trans 'Masalan: Muallif ismida xato ketib qolibdi...' %}" required></textarea>
+                        <div class="flex justify-end mt-3">
+                            <button type="submit" class="bg-purple-600 text-white px-5 py-2 rounded-lg text-sm font-bold hover:bg-purple-700 transition shadow">{% trans "So'rovni adminga yuborish" %}</button>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+                
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+
+<script>
+    function applyPromo(articleId, system) {
+        let code = document.getElementById('promo_' + articleId).value.trim();
+        let baseUrl = `/pay/${articleId}/${system}/`;
+        if (code) {
+            window.location.href = `${baseUrl}?promo_code=${encodeURIComponent(code)}`;
+        } else {
+            window.location.href = baseUrl;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const sectionsData = {{ conf_sections|safe }};
+        const confSelect = document.querySelector('select[name="conference"]');
+        const sectionSelect = document.querySelector('select[name="section"]');
+        
+        function updateSections() {
+            if(!confSelect || !sectionSelect) return;
+            
+            const confId = confSelect.value;
+            sectionSelect.innerHTML = ''; 
+            
+            if (confId && sectionsData[confId]) {
+                if (sectionsData[confId].length > 0) {
+                    sectionsData[confId].forEach(section => {
+                        let cleanSection = section.trim();
+                        if (cleanSection !== "") {
+                            const option = document.createElement('option'); 
+                            option.value = cleanSection; 
+                            option.textContent = cleanSection;
+                            sectionSelect.appendChild(option);
+                        }
+                    });
+                } else {
+                    // Agar admin sho'ba yozishni esdan chiqargan bo'lsa
+                    const option = document.createElement('option');
+                    option.value = "";
+                    option.textContent = "⚠️ Admin bu konferensiyaga sho'balar kiritmagan!";
+                    sectionSelect.appendChild(option);
+                }
+            } else {
+                const option = document.createElement('option');
+                option.value = "";
+                option.textContent = "👇 Avval yuqoridan Konferensiyani tanlang...";
+                sectionSelect.appendChild(option);
+            }
+        }
+        
+        if(confSelect && sectionSelect) { 
+            confSelect.addEventListener('change', updateSections); 
+            const urlParams = new URLSearchParams(window.location.search);
+            const confParam = urlParams.get('conf');
+            if (confParam) {
+                confSelect.value = confParam;
+            } else if (confSelect.options.length > 1 && !confSelect.value) {
+                confSelect.selectedIndex = 1;
+            }
+            updateSections(); 
+        }
+    });
+</script>
+{% endblock %}

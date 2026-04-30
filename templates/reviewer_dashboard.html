@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<main class="container mx-auto px-6 py-10">
+    <div class="mb-8 border-b pb-4">
+        <h1 class="text-3xl font-extrabold text-slate-800">
+            <i class="fas fa-glasses text-indigo-600"></i> {% trans "Taqrizchi Paneli" %}
+        </h1>
+        <p class="text-slate-500 mt-2">{% trans "Sizga ekspertiza uchun biriktirilgan barcha maqolalar ro'yxati." %}</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6">
+        {% for article in articles %}
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start mb-4 gap-4">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-1">{{ article.title }}</h3>
+                    <p class="text-sm text-slate-500 font-medium">
+                        📍 {% trans "Konferensiya:" %} {{ article.conference.title }} | {% trans "Sho'ba:" %} <span class="text-indigo-600">{{ article.section }}</span>
+                    </p>
+                    <p class="text-sm text-slate-500 font-medium mt-1">👤 {% trans "Muallif:" %} {{ article.user.get_full_name }}</p>
+                </div>
+                
+                <div class="flex flex-col gap-2">
+                    <a href="{{ article.file.url }}" download class="bg-indigo-50 text-indigo-700 px-5 py-2 rounded-xl text-sm font-bold hover:bg-indigo-100 transition text-center">
+                        <i class="fas fa-download"></i> {% trans "Faylni o'qish" %}
+                    </a>
+                    <a href="{% url 'check_plagiarism' article.id %}" class="bg-slate-800 text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-slate-700 transition text-center">
+                        <i class="fas fa-search"></i> {% trans "Anti-plagiat" %}
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mb-4 flex items-center gap-3">
+                <span class="text-sm font-bold text-slate-700">{% trans "O'xshashlik darajasi:" %}</span>
+                {% if article.plagiarism_score is not None %}
+                    <span class="px-3 py-1 rounded-full text-xs font-bold {% if article.plagiarism_score > 30 %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+                        {{ article.plagiarism_score }}%
+                    </span>
+                {% else %}
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">{% trans "Tekshirilmagan" %}</span>
+                {% endif %}
+            </div>
+            
+            <div class="bg-slate-50 p-4 rounded-xl text-sm text-slate-700 mb-4 border">
+                <strong>{% trans "Annotatsiya:" %}</strong> {{ article.abstract }}
+            </div>
+
+            <form method="POST" class="bg-indigo-50/50 p-5 rounded-xl border border-indigo-100">
+                {% csrf_token %}
+                <input type="hidden" name="article_id" value="{{ article.id }}">
+                <h4 class="font-bold text-slate-800 mb-3 border-b pb-2">{% trans "Maqolani baholash" %}</h4>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <div class="md:col-span-1">
+                        <label class="block text-sm font-bold text-slate-700 mb-1">{% trans "To'plagan ball (0-100)" %}</label>
+                        <input type="number" name="score" min="0" max="100" value="{{ article.review_score|default_if_none:'' }}" class="w-full border-slate-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" required>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-sm font-bold text-slate-700 mb-1">{% trans "Ekspert xulosasi (Kamchiliklar yoki tavsiyalar)" %}</label>
+                        <textarea name="comment" rows="2" class="w-full border-slate-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" required>{{ article.reviewer_comment|default_if_none:'' }}</textarea>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3 justify-end">
+                    <button type="submit" name="action" value="reject" class="bg-red-500 text-white font-bold px-6 py-2 rounded-lg hover:bg-red-600 transition">
+                        {% trans "Rad etish (Tahrirga qaytarish)" %}
+                    </button>
+                    <button type="submit" name="action" value="approve" class="bg-green-500 text-white font-bold px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                        {% trans "Ijobiy! (Tasdiqlash va DOI olish)" %}
+                    </button>
+                </div>
+            </form>
+            
+        </div>
+        {% empty %}
+        <div class="text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+            <i class="fas fa-check-circle text-4xl text-green-400 mb-3"></i>
+            <h3 class="text-lg font-bold text-slate-600">{% trans "Sizga biriktirilgan maqolalar yo'q" %}</h3>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

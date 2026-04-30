@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load i18n %} {% block content %}
+<div class="container mx-auto mt-16 px-6">
+    <div class="max-w-md mx-auto bg-white p-10 rounded-3xl shadow-xl border border-slate-100">
+        <h2 class="text-3xl font-extrabold mb-8 text-center text-blue-600">{% trans "Tizimga kirish" %}</h2>
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-bold text-slate-700 ml-1">{% trans "Elektron pochta" %}</label>
+                <input type="email" name="email" required class="w-full p-3 border rounded-xl mt-1 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-slate-700 ml-1">{% trans "Parol" %}</label>
+                <input type="password" name="password" required class="w-full p-3 border rounded-xl mt-1 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <div class="flex justify-end">
+                <a href="{% url 'password_reset' %}" class="text-sm text-blue-600 hover:underline font-bold">{% trans "Parolni unutdingizmi?" %}</a>
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-200 transition">
+                {% trans "Kirish" %}
+            </button>
+        </form>
+        <p class="mt-6 text-center text-slate-500">
+            {% trans "Akkauntingiz yo'qmi?" %} <a href="/register/" class="text-blue-600 font-bold hover:underline">{% trans "Ro'yxatdan o'tish" %}</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
